@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Tombola</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #ffe5e0; /* rosa chiaro/pelle */
+    color: #800000;
+    padding: 20px;
+}
+
+h1 {
+    color: #ff6666;
+    margin-bottom: 20px;
+}
+
+#tabellone {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.numero {
+    padding: 10px;
+    background-color: #ffd9d0;
+    border: 1px solid #ff6666;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.numero:hover {
+    background-color: #ffb3b3;
+}
+
+.estratto {
+    background-color: #ff6666;
+    color: white;
+}
+
+button {
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Tombola</h1>
+
+<div id="tabellone"></div>
+<button onclick="estraiNumero()">Estrai Numero</button>
+<p id="ultimoNumero"></p>
+
+<script>
+// Creazione del tabellone
+const tabellone = document.getElementById("tabellone");
+let numeriDisponibili = Array.from({length:90}, (_, i) => i+1);
+
+numeriDisponibili.forEach(n => {
+    const cella = document.createElement("div");
+    cella.className = "numero";
+    cella.id = "num" + n;
+    cella.textContent = n;
+    tabellone.appendChild(cella);
+});
+
+// Funzione per estrazione casuale
+function estraiNumero() {
+    if (numeriDisponibili.length === 0) {
+        alert("🎉 Tutti i numeri sono stati estratti!");
+        return;
+    }
+    const index = Math.floor(Math.random() * numeriDisponibili.length);
+    const numero = numeriDisponibili.splice(index, 1)[0];
+    const cella = document.getElementById("num" + numero);
+    cella.classList.add("estratto");
+    document.getElementById("ultimoNumero").textContent = "Numero estratto: " + numero;
+}
+</script>
+
+</body>
+</html>
